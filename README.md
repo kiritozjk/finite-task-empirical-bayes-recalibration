@@ -12,3 +12,11 @@ Primary problem: X. Li and C. Yang, *Recalibrating Many Questions with Few Label
 - SHA256SUMS: hashes of the release payload (excluding itself and the ZIP).
 
 The analytical proof, not the finite checks, establishes the stated bound. No claim of an optimal rate, real-world forecast validation, global priority, or external peer review. ChatGPT assisted with research, proof development, verification and manuscript preparation. AI systems are not scholarly authors. Original text CC BY 4.0; original code MIT; rights only to the extent held.
+
+## Published archive (2026-12-01)
+
+- Version DOI: [10.5281/zenodo.24723331](https://doi.org/10.5281/zenodo.24723331)
+- Concept DOI: 10.5281/zenodo.24723330
+- [GitHub v0.1](https://github.com/kiritozjk/finite-task-empirical-bayes-recalibration/releases/tag/v0.1), immutable commit `4e693dadba3dd9cf4188eb5369af570057e78972`.
+- Actual Zenodo ZIP: 172305 bytes; MD5 `85c64922e5a385c7d1c08910315f398f`; SHA256 `3f2799a06265f592a5bf373dd0d0ce3333abf4b53733fee6efbfdf09a505bc28`; 12/12 exact tagged blob matches. No missing, extra or changed files.
+- Post-release DOI entry only; tagged README and SHA256SUMS unchanged.
