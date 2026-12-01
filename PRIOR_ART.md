@@ -1,0 +1,7 @@
+# Prior art and scope
+
+Search date: 2026-12-01. English searches for the exact title, arXiv ID, finite-task empirical Bayes recalibration, inexact-law stability, and minimum-distance empirical Bayes with partial identification found no matching resolution in the retrieved material. This is a bounded literature search, not an exhaustive priority certification.
+
+Li, X. and Yang, C. (2026), arXiv:2610.18488, Definition 4.1, Lemma 4.5, Theorem 4.6(c), Section 6.2 problem 2. The source states an exact-observation-law result and asks for a finite-m rule. The full author text was retrieved from the arXiv abstract route; direct PDF and HTML routes were not retrieved. Credit the source's diagonal-domination lemma and Chebyshev argument. We supply the perturbation bound and finite-task estimator, rather than claiming the exact-law bound or minimum-distance methods as original.
+
+Related methods: Jana, Polyanskiy and Wu, DOI 10.1093/imaiai/iaaf027 (minimum-distance empirical Bayes in a different model); Massart, Ann. Probab. 18 (1990), 1269–1283, DOI 10.1214/aop/1176990746 (DKW bound). Randomized quantiles, histograms, linear programming and finite-grid rounding are established techniques. We do not resolve the source's other conjectures. The result assumes independent tasks, a common design law independent of paths, conditional Bernoulli observations, and monotone paths. Constants can grow rapidly with n; no computational-efficiency or optimal-rate claim.

@@ -1,0 +1,5 @@
+R14 v0.1, 2026-12-01
+Independent execution in Linux Python environment and Windows Anaconda Python:
+Exact rational stability checks: 128; positive conditional true/zero fitted pattern occurrences: 1131 (including zero design mass); bin approximation checks: 300; all passed.
+Finite-grid LP checks: 120; maximum difference between LP objective and directly recomputed TV: 3.89e-16; all passed.
+Total: 548 test cases. Finite checks do not establish universal validity or external peer review. The manuscript gives the analytical proof. No real climate-data evaluation performed.

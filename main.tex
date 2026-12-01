@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\law}{\mathcal L}
+\title{Finite-task empirical Bayes recalibration\\with an explicit stability bound}
+\author{Jingkun Zhang\\\small Independent Researcher\\\small ORCID: 0009-0002-5055-2527}
+\date{December 1, 2026 \quad Research note v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Li and Yang's recent analysis of monotone recalibration bounds the regret of a posterior mean fitted to an exactly known observational law, but leaves finite-task estimation open. We obtain a total-variation stability inequality with an additive identification term \(2^{-n}\), where \(n\) is the number of observations per task. Combining it with an explicit finite-grid minimum-distance mixture fit and sample-split empirical quantile bins gives a distribution-free excess over the oracle Bayes risk of at most \(2^{-n}+O_n(m^{-1/(n+2)})\) for \(m\) independent tasks, including unknown discrete and continuous common output laws. No lower bound on label-pattern probabilities is required. The rate is an upper bound, not an optimality assertion.
+\end{abstract}
+
+\section{Setting and result}
+We address open problem 2 of Section 6.2 in Li and Yang \cite{ly}, using their random-effects model (Definition 4.1). Fix \(n\geq1\). Each of \(m\) independent tasks has a random, jointly measurable nondecreasing map \(g_j:[0,1]\to[0,1]\), drawn independently from a prior \(G\). Conditional on the path and forecasts, the \(n\) labels are independent Bernoulli variables with means \(g_j(P_{ji})\). The forecasts are iid from a common Borel probability law \(\mu\) on \([0,1]\), independent of the paths. Write \(D_j\) for the \(n\) observed pairs and \(R_n^*(G;\mu)\) for the minimum squared \(L^2(\mu)\) risk using one task's data with the prior and design known. All expectations include the random paths, observations and any independent estimator randomization.
+
+Theorem 4.6(c) of \cite{ly} already supplies the bound \(2^{-n}\) on the regret of the posterior mean of any monotone prior reproducing the \emph{exact} data law. The question is whether a fitted prior from finitely many tasks can achieve this bound up to an explicitly vanishing term. Our new step is a stability inequality for inexact data laws. Minimum-distance empirical Bayes estimation itself is established (see, e.g., \cite{jpw} for a different observation model).
+
+\begin{theorem}\label{main}
+For every \(m\geq3\), there is an estimator independent of \(G,\mu\) with
+\[
+\frac1m\sum_{j=1}^m\E\|\widehat g_j-g_j\|_{L^2(\mu)}^2
+\le R_n^*(G;\mu)+2^{-n}+\varepsilon_{m,n},
+\]
+uniformly over the above priors and output laws. Put \(M_1=\lfloor(m-1)/2\rfloor\), \(M_2=m-1-M_1\), and
+\[
+ K=\max\{1,\min(M_1,\lfloor M_2^{1/(n+2)}\rfloor)\},
+ \qquad C_n=2^n(3\cdot2^n-3)+2.
+\]
+An explicit choice is
+\begin{align*}
+\varepsilon_{m,n}={}& C_n\left[\frac{n}{M_2}
+ +(n+1)\sqrt{\frac{(2K)^n}{M_2}}\right]\\
+&+2(n+2)\left[\frac1K+\frac1{M_1}
+ +2\sqrt{\frac{\pi}{2M_1}}\right].
+\end{align*}
+In particular, \(\varepsilon_{m,n}=O_n(m^{-1/(n+2)})\) for fixed \(n\). If the common finite support of \(\mu\) is known and has \(K\) points, a direct version has \(\varepsilon_{m,n}=O_{n,K}(m^{-1/2})\), without knowing the masses.
+\end{theorem}
+
+\section{Stability without a denominator lower bound}
+For two priors \(G,H\) with the same design \(\mu\), let
+\[
+ L_g(x,y)=\prod_{i=1}^n g(x_i)^{y_i}(1-g(x_i))^{1-y_i},
+\]
+where the factor is understood as \(g(x_i)\) or \(1-g(x_i)\), respectively. Define \(Z_G(x,y)=\E_G L_g(x,y)\), \(N_G(p;x,y)=\E_G[g(p)L_g(x,y)]\), and analogously for \(H\). Write \(a=N_G/Z_G\), \(b=N_H/Z_H\), assigning the value \(1/2\) whenever the corresponding denominator is zero. Let
+\[
+ d=\TV(\law_G(D),\law_H(D)),
+\]
+where total variation is half the \(L^1\) distance of densities with respect to a dominating measure. Define \(M_{G,r}(t)=\E_G\prod_{i=1}^r g(t_i)\), and \(M_{G,0}=1\). Marginalizing the data to \(r\le n\) coordinates and considering the all-success label event yields
+\begin{equation}\label{lower}
+ \int|M_{G,r}-M_{H,r}|\,d\mu^r\le d,\qquad 1\le r\le n.
+\end{equation}
+Indeed, the integrated conditional total variation equals joint total variation because the feature marginal is common.
+
+For a tuple \(t=(t_0,\ldots,t_n)\), match the increasing roots \(c_i\in[0,1]\) of the monic shifted degree-\((n+1)\) Chebyshev polynomial to the increasing ordering \(t_{(i)}\), breaking ties by index. The diagonal-domination lemma of Li and Yang \cite[Lemma 4.5]{ly} gives
+\[
+ \left|\prod_{i=0}^n (g(t_{(i)})-c_i)\right|
+ \le 2^{-(2n+1)}.
+\]
+This holds because the path values are sorted and the monic polynomial has that uniform norm. On expanding, the full product has coefficient one, each proper-subset coefficient has absolute value at most one, and the constant term cancels between priors. Expand over subsets of the original coordinate indices (the sorting only changes the bounded coefficients), then use \eqref{lower} and integrate:
+\begin{equation}\label{top}
+ \int |M_{G,n+1}-M_{H,n+1}|\,d\mu^{n+1}
+ \le 4^{-n}+(2^{n+1}-2)d .
+\end{equation}
+For a fixed \(y\), expanding \(N_G-N_H\) gives the top-moment difference with sign, plus at most \(2^n-1\) proper nonempty moment differences. Consequently
+\begin{equation}\label{num}
+ \int |N_G-N_H|\,d\mu^{n+1}\le 4^{-n}+(3\cdot2^n-3)d.
+\end{equation}
+
+The posterior mean identity implies
+\[
+ R(b,G)-R_n^*(G;\mu)=
+ \sum_{y\in\{0,1\}^n}\int Z_G(a-b)^2\,d\mu^{n+1}.
+\]
+Since \(a,b\in[0,1]\) and \(N_H=Z_Hb\) even at \(Z_H=0\),
+\begin{align*}
+ Z_G(a-b)^2
+ &\le |Z_G(a-b)|\\
+ &\le |N_G-N_H|+|Z_H-Z_G|.
+\end{align*}
+Terms with \(Z_G=0\) are harmless. Summing \eqref{num} and using \(\sum_y\int |Z_H-Z_G|\,d\mu^n=2d\) proves the required stability bound:
+\begin{equation}\label{stability}
+ R(b,G)-R_n^*(G;\mu)\le 2^{-n}+C_n d.
+\end{equation}
+The case \(d=0\) recovers the established exact-law bound. No inverse likelihood is used in the error bound; no positivity assumption on fitted pattern probabilities is imposed.
+
+\section{Empirical bins under an unknown output law}
+For each target task reserve \(M_1\) other tasks to learn bins and \(M_2\) disjoint other tasks to fit a prior. The split is deterministic in task indices. Use the first forecast of each of the \(M_1\) tasks, hence an iid sample from \(\mu\). Attach an independent uniform tie-break variable \(V\) to each forecast, including those in the target and a fresh evaluation forecast. Order pairs \((P,V)\) lexicographically. The theoretical transform
+\[
+ U=F_\mu(P-)+V\mu(\{P\})
+\]
+is uniform on \([0,1]\) and preserves this ordering almost surely for independent draws. It is not computed by the algorithm. Thus even unknown atoms cause no difficulty.
+
+Use empirical order statistics with ranks \(\lfloor jM_1/K\rfloor\), \(j=1,\ldots,K-1\), as cut points, taking right-closed bins. Write \(w_b\) for their true probabilities under the augmented design and \(h=\max_b w_b\). The largest empirical bin mass is at most \(1/K+1/M_1\). The Dvoretzky--Kiefer--Wolfowitz inequality with Massart's constant \cite{massart}, applied to the theoretical uniforms and integrated over its tail, therefore gives
+\begin{equation}\label{bins}
+ \E h\le K^{-1}+M_1^{-1}+2\sqrt{\pi/(2M_1)}.
+\end{equation}
+Indeed the difference between a true interval mass and its empirical mass is at most twice the uniform empirical-CDF error.
+
+Conditional on the partition, for a fixed path set \(\theta_b=\E[g(P)\mid b]\) on each nonempty bin, and extend monotonically on empty bins. The vector \(\theta\) is sorted. Because the sum of essential oscillations of a bounded monotone path over ordered disjoint bins is at most one,
+\begin{equation}\label{approx}
+ \E_{P,V}|g(P)-\theta_{b(P,V)}|
+ \le\sum_b w_b\operatorname{osc}_b(g)\le h .
+\end{equation}
+The induced prior on \(\theta\) is well defined by bounded measurable integration. Given the original path and the bin indices, integrating independently over the within-bin feature locations makes the observed labels independent Bernoulli variables of means \(\theta_b\). Thus the law of binned observations is exactly the finite-design model with this induced prior.
+
+For the oracle comparison, construct an approximated full-feature experiment, replacing each conditional mean by its bin mean. Couple labels with common uniforms. By \eqref{approx}, the chance that any of the \(n\) training labels changes is at most \(nh\). At the evaluation point the squared loss for any bounded action changes by at most \(2|g(P)-\theta_{b(P,V)}|\). Hence every \([0,1]\)-valued rule has risks differing between the two experiments by at most \((n+2)h\). This also bounds the difference of the two oracle risks. The extra locations and tie-break variables carry no additional information about the path in the approximated experiment conditional on bins and labels, so its oracle is the finite-bin posterior mean. The original oracle is unaffected by independent tie-break variables. Consequently a rule with finite-bin regret \(r\) has original regret at most \(r+2(n+2)h\).
+
+\section{Fitting a finite prior and completing the proof}
+The fit tasks give \(M_2\) iid observations of the \(n\)-pair binned data vector conditional on the learned partition. Its alphabet has \(L=(2K)^n\) elements. Let \(P\) denote its true pmf, \(Q\) the empirical pmf, and \(d_0=\TV(P,Q)\). Multinomial variances and Cauchy--Schwarz yield
+\[
+ \E[d_0\mid\text{partition}]\le \tfrac12\sqrt{L/M_2}.
+\]
+Let \(\widehat w\) be the first-bin marginal of \(Q\). Marginalization gives \(\TV(\widehat w,w)\le d_0\).
+
+Put \(J=M_2\). Consider the finite set of nondecreasing vectors in \(\{0,1/J,\ldots,1\}^K\). Fit a prior \(H\) on this set minimizing total variation between its joint data pmf with design \(\widehat w\) and \(Q\). This is a linear program in mixture weights and absolute-residual variables. An optimum exists by compactness; use a deterministic choice on the optimal face (e.g., lexicographic minimization of weights). Conditional on the partition there are finitely many possible empirical count vectors, so this selection is measurable.
+
+Rounding every coordinate of the true bin path down to the grid preserves monotonicity and changes the \(n\)-label law by total variation at most \(n/J\), using a coupling of the Bernoulli trials. Changing the iid design from \(w\) to \(\widehat w\) contributes at most \(n d_0\). The rounded true prior is an admissible mixture, so the fitted objective is at most \(n/J+(n+1)d_0\). If \(P_H^w\) denotes the fitted prior's law under the \emph{true} design \(w\), changing its design back and using the triangle inequality gives
+\begin{equation}\label{fit}
+ \TV(P_H^w,P)\le n/J+2(n+1)d_0.
+\end{equation}
+The posterior mean conditional on bins and labels does not require \(w\). Use that mean on the target task, with a constant \(1/2\) fallback when its likelihood is zero. By \eqref{stability} and \eqref{fit}, its conditional expected bin regret is at most
+\[
+ 2^{-n}+C_n\left[n/J+(n+1)\sqrt{(2K)^n/M_2}\right].
+\]
+The target task is independent of both sets of learning tasks, so the oracle comparison and \eqref{bins} establish the stated bound on its original risk. Average over all target tasks, repeating the procedure with each excluded from its learning sample. Independence among the resulting estimates is not required. For fixed \(n\), \(K\) is asymptotic to \(M_2^{1/(n+2)}\), establishing the rate. When the finite support is known, use its points as bins and all \(m-1\) other tasks for fitting, so no binning error occurs. Averaging independent estimator randomization conditional on the observations and prediction argument can only reduce squared loss, by Jensen's inequality.
+
+\section{Checks, scope and limitations}
+The accompanying script checks the moment and stability inequalities in exact rational arithmetic (128 instances, including zero fitted pattern probabilities and zero design masses), the ordered-bin approximation in 300 exact instances, and the minimum-distance fit inequalities in 120 numerical linear programs. These are corroborative checks, not substitutes for the proof. In the tested finite problems, the largest absolute discrepancy between the directly recomputed total variation objective and the solver's objective was \(3.89\times10^{-16}\) in the initial execution.
+
+The construction answers the finite-task upper-bound question under the original random-effects assumptions, not the separate conjecture on the sharp exponential identification base. The constants and grid sizes can be very large, and neither computational efficiency nor an optimal convergence exponent in \(m\) is claimed. The rate is for fixed \(n\); tasks must be independent and share the output law. The work has not been empirically validated for climate or precipitation data. It is an internally checked research note, not external peer review or a certification of priority.
+
+\paragraph{AI assistance.}
+ChatGPT assisted in developing the proof, checking the mathematics, writing code and drafting the note. AI tools are not scholarly authors. The named human author is responsible for review and any further scholarly use.
+
+\begin{thebibliography}{9}
+\bibitem{ly} X. Li and C. Yang.
+Recalibrating Many Questions with Few Labels: Minimax Rates and Identification Limits.
+arXiv:2610.18488, 2026. Definition 4.1, Lemma 4.5, Theorem 4.6 and Section 6.2, problem 2.
+\url{https://arxiv.org/abs/2610.18488}.
+\bibitem{jpw} S. Jana, Y. Polyanskiy and Y. Wu.
+Optimal empirical Bayes estimation for the Poisson model via minimum-distance methods.
+\emph{Information and Inference}, 14(4), iaaf027, 2025.
+\url{https://doi.org/10.1093/imaiai/iaaf027}.
+\bibitem{massart} P. Massart.
+The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality.
+\emph{Annals of Probability}, 18(3):1269--1283, 1990.
+\url{https://doi.org/10.1214/aop/1176990746}.
+\end{thebibliography}
+\end{document}
