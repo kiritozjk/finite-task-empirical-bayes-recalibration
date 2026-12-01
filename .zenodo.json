@@ -1,0 +1,23 @@
+{
+  "title": "Finite-task empirical Bayes recalibration with an explicit stability bound",
+  "creators": [
+    {
+      "name": "Zhang, Jingkun",
+      "orcid": "0009-0002-5055-2527",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "<p>We establish a finite-task empirical-Bayes risk bound for monotone recalibration under the random-effects model of Li and Yang (2026), addressing their Section 6.2 open problem 2. For m independent tasks and fixed n labels per task, an explicit minimum-distance estimator achieves oracle risk plus 2^{-n} plus O_n(m^{-1/(n+2)}), uniformly over monotone priors and arbitrary common design laws, including atomic laws. For known finite design support the remainder is O_{n,K}(m^{-1/2}). The proof uses total-variation stability without lower bounds on fitted pattern probabilities. These are upper bounds, not claims of optimal rates.</p><p>ChatGPT assisted with the proof, checks and manuscript; AI collaborators are not scholarly authors. Original scholarly text CC BY 4.0, original code MIT, to the extent of rights held.</p>",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "0.1",
+  "language": "eng",
+  "keywords": [
+    "empirical Bayes",
+    "probability calibration",
+    "monotone regression",
+    "total variation",
+    "finite-task risk"
+  ]
+}
